@@ -13,7 +13,16 @@ from selenium.webdriver.firefox.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import TimeoutException
 
-script = Path("seerr-toolkit.user.js").read_bytes()
+origin = "http://127.0.0.1:5055/"
+version = json.loads(Path("package.json").read_text())["version"]
+next_version = version.rsplit(".", 1)[0] + "." + str(int(version.split(".")[-1]) + 1)
+feed = b"https://github.com/StarlightDaemon/seerr-toolkit/releases/latest/download/"
+script = Path("seerr-toolkit.user.js").read_bytes().replace(feed, origin.encode())
+metadata = Path("seerr-toolkit.meta.js").read_bytes().replace(feed, origin.encode())
+assert script.startswith(metadata) and metadata.count(origin.encode()) == 2
+downloads = []
+def upgrade(data):
+    return data.replace(version.encode(), next_version.encode())
 writes = []
 page = b'''<!doctype html><title>Seerr synthetic</title>
 <script type="application/json" id="__NEXT_DATA__">{"props":{"currentSettings":{"movie4kEnabled":false,"series4kEnabled":false,"partialRequestsEnabled":true}}}</script>
@@ -35,7 +44,11 @@ class Local(http.server.BaseHTTPRequestHandler):
         if self.path == "/":
             self.reply(page, "text/html")
         elif self.path.startswith("/seerr-toolkit.user.js"):
-            self.reply(script, "application/javascript")
+            downloads.append("script")
+            self.reply(upgrade(script) if "metadata" in downloads else script, "application/javascript")
+        elif self.path.startswith("/seerr-toolkit.meta.js"):
+            downloads.append("metadata")
+            self.reply(upgrade(metadata), "application/javascript")
         elif self.path == "/api/v1/status":
             self.reply(b'{"version":"3.5.2"}')
         elif self.path.startswith("/api/v1/request?"):
@@ -66,7 +79,6 @@ options.set_preference("network.dns.localDomains", "")
 options.set_preference("network.trr.mode", 5)
 options.set_preference("network.dns.disablePrefetch", True)
 options.set_preference("media.peerconnection.enabled", False)
-origin = "http://127.0.0.1:5055/"
 with http.server.ThreadingHTTPServer(("127.0.0.1", 5055), Local) as server:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     with webdriver.Firefox(service=Service(executable_path=os.environ["GECKODRIVER"]), options=options) as d:
@@ -82,10 +94,27 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 5055), Local) as server:
             d.switch_to.window(tab)
             if d.current_url.startswith("moz-extension:") and "Installing script" in d.title:
                 break
-        version = json.loads(Path("package.json").read_text())["version"]
         assert f"Seerr Toolkit v{version}" in d.find_element(By.TAG_NAME, "body").text, d.title
+        installer = d.current_window_handle
+        d.execute_script("browser.runtime.openOptionsPage()")
+        time.sleep(1)
+        dashboard = next(h for h in d.window_handles if h not in (original, installer))
+        d.switch_to.window(installer)
         d.find_element(By.XPATH,"//button[normalize-space()='Install']").click()
         time.sleep(2)
+        d.switch_to.window(dashboard)
+        d.refresh()
+        time.sleep(2)
+        d.find_element(By.XPATH, "//*[normalize-space(text())='Installed scripts']").click()
+        wait = WebDriverWait(d, 10)
+        wait.until(lambda x: f"Seerr Toolkit v{version}" in x.find_element(By.TAG_NAME, "body").text)
+        d.execute_async_script("browser.runtime.sendMessage({cmd:'CheckUpdate'}).then(arguments[0])")
+        print("Update requests", downloads, flush=True)
+        assert downloads[-2:] == ["metadata", "script"]
+        d.refresh()
+        wait.until(lambda x: f"Seerr Toolkit v{next_version}" in x.find_element(By.TAG_NAME, "body").text)
+        assert d.find_element(By.TAG_NAME, "body").text.count("Seerr Toolkit v") == 1
+        print("One installed entry after versioned title upgrade", version, next_version, flush=True)
         d.switch_to.window(original)
         d.get(origin)
         wait = WebDriverWait(d, 10)

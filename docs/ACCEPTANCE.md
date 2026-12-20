@@ -1,11 +1,11 @@
-# Local acceptance · 0.1.0-dev.9
+# Local acceptance · 0.1.0
 
 **Verdict** — Installable local candidate. All nine groups have working controls and synthetic coverage. Live acceptance remains outstanding. Remaining coverage is listed below.
 
 Built on construct-linux with Node 24.23.0. SHA-256 of seerr-toolkit.user.js from the local task checkout and repeat build:
 
 ```text
-4a33c292018cf3ad50b54925c2cc94527be8296158f05f5785dc22d3e993cb89
+32102420cd437985e48bfff0d65c04b9e508058f2f00aea0f2902ba600baa7e9
 ```
 
 ## Evidence by feature
@@ -44,9 +44,9 @@ Browser 656–773 covers the inlay, switching to a pop-up and back, native navig
 
 - Chrome for Testing 158.0.8127.107, headless Playwright. Lookalike made zero API calls. Unsupported version stopped after status. Repeated initialization, failure, route changes, proxy prefix and identity changes exercised. Real React rendering, cookie policy and reverse-proxy rewriting remain unverified.
 - Browser 1367–1398. 200 cards, duplicate initialization and 20 history changes made 22 reads, one version check and 21 account reads. No poster reads or writes. Before teardown there were 200 card tools, one sidebar entry, one card observer and zero polling timers. After pagehide all four counts were zero. These are scoped UI and timer counts, not a heap or all-listener census.
-- Firefox 153.9.0 and Violentmonkey 2.50.0. [test/firefox.py](../test/firefox.py) verified the versioned title in the install prompt and installed the file in a temporary profile on loopback. The test checked the visible shortcuts for SVG icons, collapsed and expanded Seerr Toolkit, then opened My Requests directly from the synthetic sidebar. The test verified the page fragment, returned to Seerr, dragged both menu lists, hid Movies, saved and checked both visibility and order. Opt-in and five rapid clicks yielded exactly one synthetic Standard movie POST and a pending approval notice. Selenium issued a deprecation warning about its extension installer. The full Chrome matrix was not repeated in Firefox.
-- Ten Node tests, ESLint, syntax, metadata and repeat build checks passed. Offline npm ci was performed in a new worktree. The rebuild matched byte for byte. No remote update URL or application dependency on the separate userscript.
-- Local non-shipping workspace evidence lives under evidence/title/ at the workspace root. See check.log, firefox.log, visibility.png, hidden.png, drag.png, order-editor.png, ordered.png, order-mobile.png, order-popup.png, menu.png, sidebar-settings.png, collapsed.png, sidebar.png, tools.png, desktop.png, light.png, popup.png, mobile.png, zoom.png, series.png, requests.png, requests-mobile.png, queue.png and firefox.png.
+- Firefox 153.9.0 and Violentmonkey 2.50.0. [test/firefox.py](../test/firefox.py) verified the versioned title in the install prompt and installed the file in a temporary profile on loopback. With the update URLs redirected to loopback, the manager fetched the metadata and updated from 0.1.0 to a simulated 0.1.1 in a single installed entry. The test checked the visible shortcuts for SVG icons, collapsed and expanded Seerr Toolkit, then opened My Requests directly from the synthetic sidebar. The test verified the page fragment, returned to Seerr, dragged both menu lists, hid Movies, saved and checked both visibility and order. Opt-in and five rapid clicks yielded exactly one synthetic Standard movie POST and a pending approval notice. Selenium issued a deprecation warning about its extension installer. The full Chrome matrix was not repeated in Firefox.
+- Ten Node tests, ESLint, syntax, metadata and repeat build checks passed. Offline npm ci was performed in a new worktree. The rebuild matched byte for byte. Both URLs target the latest Seerr Toolkit release. No dependency on the separate userscript.
+- Local non-shipping workspace evidence lives under evidence/release/ at the workspace root. See check.log, firefox.log, visibility.png, hidden.png, drag.png, order-editor.png, ordered.png, order-mobile.png, order-popup.png, menu.png, sidebar-settings.png, collapsed.png, sidebar.png, tools.png, desktop.png, light.png, popup.png, mobile.png, zoom.png, series.png, requests.png, requests-mobile.png, queue.png and firefox.png.
 
 ## Remaining checks
 

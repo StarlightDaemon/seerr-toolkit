@@ -1,5 +1,10 @@
 # Changes
 
+## 0.1.0
+
+- Add Violentmonkey update and download URLs pointing to the latest GitHub Release.
+- Publish the versioned userscript, metadata and SHA-256 checksums together. Development builds need a one-time manual upgrade.
+
 ## 0.1.0-dev.9
 
 - Display the build version in the Violentmonkey title. To update, replace the contents of your existing script and keep only one copy enabled.

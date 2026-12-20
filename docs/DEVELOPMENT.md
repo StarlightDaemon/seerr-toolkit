@@ -57,3 +57,11 @@ The proxy prefix, mock accounts, transfer completion, invented six-file evidence
 ## Attribution
 
 Seerr No-Confirm Request v0.3.4 was read locally via git show without a checkout switch. Tag commit 0841d9bdfeabaf41f6cf65d8186e63cfc1300994. The userscript SHA-256 is b288d4e188ca89ad381854dba9ece83353c543c2f6ad7b38f1f102f68006f65d. The local matching expressions, card recognition, error distinctions and regression cases derive from that MIT work, copyright 2026 StarlightDaemon. The full license is in LICENSE and the generated script. Its live acceptance does not transfer to this project. Monit Toolkit, Proxmox Toolkit and Unraid Terminal Toolkit informed grouped controls, privacy and reviewed drafts. No other toolkit is loaded at runtime.
+
+## Publishing a release
+
+With approval to publish, bump the numeric package version and lockfile together, update the README and changelog, and add a nonempty releases/VERSION.md with the exact package version as the filename. Run the full suite and the isolated Firefox check. Commit both generated files with the notes. The metadata file must be exactly the userscript header.
+
+The Publish Seerr Toolkit workflow runs when release notes change on main. A manual run on main can retry a failure. GitHub checks the build, compares it against the committed files and publishes a new tag and release with both files and SHA256SUMS. Existing published versions are left alone. Inspect any interrupted draft before retrying. Ordinary source commits do not change the release feed. The GitHub runner uses its installed Chrome and skips the optional sibling checkout tests. Firefox runs locally.
+
+After publication, download both files from the latest release and run `sha256sum -c SHA256SUMS` alongside them. Check that the version in the metadata matches the release and that Violentmonkey has one enabled entry. Previous development builds need one manual installation.

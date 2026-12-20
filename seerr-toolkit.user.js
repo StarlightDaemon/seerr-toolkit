@@ -1,7 +1,9 @@
 // ==UserScript==
-// @name         Seerr Toolkit v0.1.0-dev.9
+// @name         Seerr Toolkit v0.1.0
 // @namespace    urn:starlightdaemon:seerr-toolkit
-// @version      0.1.0-dev.9
+// @version      0.1.0
+// @updateURL    https://github.com/StarlightDaemon/seerr-toolkit/releases/latest/download/seerr-toolkit.meta.js
+// @downloadURL  https://github.com/StarlightDaemon/seerr-toolkit/releases/latest/download/seerr-toolkit.user.js
 // @license      MIT
 // @description  Browse, review requests and inspect availability in Seerr 3.5.x.
 // @include      /^https?:\/\/(?:(?:10|127)(?:\.\d{1,3}){3}|(?:192\.168|169\.254|172\.(?:1[6-9]|2\d|3[01]))(?:\.\d{1,3}){2}):5055\//
@@ -2495,7 +2497,7 @@ body:has(main[data-st-inlay])
         if (selected === "Help")
           body.append(
             para(
-              "Seerr Toolkit 0.1.0-dev.9 \xB7 Seerr " + c.version
+              "Seerr Toolkit 0.1.0 \xB7 Seerr " + c.version
             )
           );
       } else if (!q && selected === "Profiles") profiles();
@@ -4137,7 +4139,7 @@ body:has(main[data-st-inlay])
         const diagnostics2 = () => {
           const h = c.panel("Compatibility");
           const summary = [
-            "Seerr Toolkit 0.1.0-dev.9",
+            "Seerr Toolkit 0.1.0",
             "Seerr " + version,
             "Active \xB7 " + (inactive ? "Native only" : Object.keys(c.p).filter((k) => c.p[k] === true).join(", ")),
             "Recovery \xB7 " + (denied ? "Storage denied" : corrupt ? "Invalid preferences" : safe ? "Safe mode" : paused ? "Paused" : "Normal"),

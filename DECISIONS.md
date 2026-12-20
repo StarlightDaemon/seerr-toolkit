@@ -15,3 +15,4 @@
 - D013. Keep native link visibility independent of order and permissions. Offer switches only for recognized links present in Seerr. Keep Seerr Toolkit accessible for recovery and leave the phone bottom bar alone.
 - D014. The owner approved public GitHub publication of Seerr Toolkit on 2026-12-20. This supersedes the original local-only publication scope. Keep live testing separate.
 - D015. Include the package version in the userscript title and retain the existing namespace and storage keys. Recommend editing the installed entry to avoid duplicate scripts when the title changes.
+- D016. Owner approved Violentmonkey updates and GitHub Releases. Starting with 0.1.0, point both update files at the latest published release. A new version’s release notes on main trigger publication after verification. Keep the independent Seerr No-Confirm Request channel unchanged.

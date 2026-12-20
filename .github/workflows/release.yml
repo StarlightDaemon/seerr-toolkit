@@ -1,0 +1,58 @@
+name: Publish Seerr Toolkit
+on:
+  push:
+    branches: [main]
+    paths: ['releases/*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seerr-toolkit-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && github.repository == 'StarlightDaemon/seerr-toolkit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify the checked-in distribution
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          export CHROME_PATH="$(command -v google-chrome)"
+          test -x "$CHROME_PATH"
+          export EVIDENCE="$RUNNER_TEMP/evidence"
+          npm run check
+          git diff --exit-code -- seerr-toolkit.meta.js seerr-toolkit.user.js
+      - name: Publish a new version with both update files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          notes="releases/$version.md"
+          test -s "$notes"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version already exists. Published releases are never overwritten."
+            exit 0
+          fi
+          latest="$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // empty')"
+          if [[ -n "$latest" ]]; then
+            printf '%s\n' "$latest" "v$version" | sort -V -C
+          fi
+          sha256sum seerr-toolkit.meta.js seerr-toolkit.user.js > SHA256SUMS
+          gh release create "v$version" --target "$GITHUB_SHA" --latest \
+            --title "Seerr Toolkit v$version" --notes-file "$notes" \
+            seerr-toolkit.user.js seerr-toolkit.meta.js SHA256SUMS
