@@ -1,0 +1,17 @@
+# Decisions
+
+- D001. Local-only development. No remote, update feed or publication decision. Keep independent metadata, storage and DOM state. Preserve the MIT notice from Seerr No-Confirm Request v0.3.4.
+- D002. Send explicit numeric TV season arrays. Upstream's all shortcut includes nonempty future seasons. Use UTC calendar dates to exclude them. Exact broadcast times are unknown.
+- D003. Native card behavior until opt-in. Keep reviewed detail actions available separately unless native-only mode is selected. Use a session lock for unknown write outcomes. Require user reconciliation after refreshed evidence. Never replay a write.
+- D004. Use the rendered DOM and observe same-origin list responses. Avoid private React internals and per-poster fetches. A poster filename alone is a preview hint. A request needs an exact native link or a separately confirmed detail record.
+- D005. Restrict cross-user features to Manage Requests or administrator accounts, even though the server also supports narrower read-only permissions. Use page-level counts. Seerr does not expose a verified read-only file inventory through the inspected media route. Never call its destructive file route.
+- D006. Treat browser fixtures as local evidence only. No live checks, publishing, CI configuration or persistent browser changes.
+- D007. Toolkit Settings belongs in both Seerr sidebar variants. Preserve the native administration link and use a separate entry with a sliders icon. Open the most common request preferences first. Keep draft changes across categories. Put one-off tasks in Tools and disruptive actions in Help & recovery. Retain the original userscript identity and version 1 settings schema for upgrades.
+- D008. The default settings page uses a local URL fragment so all accounts can use the same layout without an admin route or server changes. Keep the pop-up as a preference and fallback. Follow the host’s computed palette and font, with neutral fallback colors and explicit accent and contrast overrides.
+- D009. Standalone tools share the settings page host and its display preference. Restore only known views available to the active account. Keep request confirmation transient and the filter bar in the browsing context.
+- D010. Start the sidebar group expanded for one-click access to My Requests. Share tool availability and account checks with the existing interface. Keep the native Settings link independent and preserve a direct recovery path when enhancements are inactive.
+- D011. Keep shortcut visibility independent of feature availability. Leave Toolkit Settings reachable even if all tool shortcuts are hidden. Use decorative SVGs alongside accessible text labels and offer a single text-only preference.
+- D012. Keep native ordering opt-in and separate from toolkit shortcut order. Reorder the rendered sidebar locally without moving Seerr’s React-owned links or changing server settings. Keep the phone bottom bar unchanged.
+- D013. Keep native link visibility independent of order and permissions. Offer switches only for recognized links present in Seerr. Keep Seerr Toolkit accessible for recovery and leave the phone bottom bar alone.
+- D014. The owner approved public GitHub publication of Seerr Toolkit on 2026-12-20. This supersedes the original local-only publication scope. Keep live testing separate.
+- D015. Include the package version in the userscript title and retain the existing namespace and storage keys. Recommend editing the installed entry to avoid duplicate scripts when the title changes.

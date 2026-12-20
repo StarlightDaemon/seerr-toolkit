@@ -1,0 +1,18 @@
+{
+  "name": "seerr-toolkit",
+  "version": "0.1.0-dev.9",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.js",
+    "check": "npm run build && node --check seerr-toolkit.user.js && eslint src tools test && node --test test/*.test.js && node test/browser.js && node tools/verify.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}
